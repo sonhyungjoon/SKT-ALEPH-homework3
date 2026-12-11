@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f6f6f9">
+<meta name="description" content="이미지와 문구를 조합해 앨범 커버와 세로 포스터를 편집하고 PNG로 저장하세요.">
+<title>Layerpress — 포스터 편집기</title>
+<link rel="icon" href="assets/logo.svg" type="image/svg+xml"><link rel="stylesheet" href="style.css">
+<script defer src="editor.js"></script><script defer src="templates.js"></script>
+</head>
+<body>
+<svg class="symbols" aria-hidden="true"><defs>
+<symbol id="i-save" viewBox="0 0 24 24"><path d="M12 3v12m-4-4 4 4 4-4M4 15v5h16v-5"/></symbol>
+<symbol id="i-stack" viewBox="0 0 24 24"><path d="m3 7 9-4 9 4-9 4-9-4Zm0 5 9 4 9-4M3 17l9 4 9-4"/></symbol>
+<symbol id="i-frame" viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m6 0h5v-5"/><rect x="8" y="8" width="8" height="8" rx="1"/></symbol>
+<symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8" cy="9" r="1.5"/><path d="m4 17 5-5 4 4 3-3 4 4"/></symbol>
+<symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 16V4m-4 4 4-4 4 4M4 15v5h16v-5"/></symbol>
+<symbol id="i-type" viewBox="0 0 24 24"><path d="M4 7V4h16v3M12 4v16m-4 0h8"/></symbol>
+<symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 7h5m4 0h7M4 17h9m4 0h3"/><circle cx="11" cy="7" r="2"/><circle cx="15" cy="17" r="2"/></symbol>
+<symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4 10-10"/></symbol>
+</defs></svg>
+<a class="skip" href="#main">편집기로 건너뛰기</a>
+<header class="topbar"><div class="head-inner">
+<div class="identity"><img src="assets/logo.svg" width="34" height="34" alt=""><span lang="en">Layerpress</span></div>
+<div class="actions"><button id="openLibrary" class="btn secondary"><svg class="ic"><use href="#i-stack"/></svg><span>템플릿 보관함</span></button><button id="exportPng" class="btn primary" disabled><svg class="ic"><use href="#i-save"/></svg><span>PNG 다운로드</span></button></div>
+</div></header>
+<main id="main" class="container">
+<div class="intro"><h1>포스터 편집기</h1><p>배경과 문구를 조합해 나만의 커버를 만드세요.</p></div>
+<div class="mobile-shortcuts"><a href="#background">배경 이미지</a><a href="#typePanel">문구 편집</a></div>
+<div class="workspace">
+<section class="board panel" aria-labelledby="previewTitle">
+<div class="board-toolbar"><h2 id="previewTitle"><svg class="ic"><use href="#i-frame"/></svg>미리보기</h2>
+<div class="ratios" role="group" aria-label="출력 비율"><button data-ratio="1:1" aria-pressed="true"><i class="ratio r1"></i>1:1</button><button data-ratio="4:5" aria-pressed="false"><i class="ratio r2"></i>4:5</button><button data-ratio="9:16" aria-pressed="false"><i class="ratio r3"></i>9:16</button></div></div>
+<div class="stage" id="stage"><div class="sheet" id="sheet"><canvas width="1080" height="1080" id="artboard" aria-label="편집 중인 포스터 미리보기">현재 브라우저에서 캔버스를 표시할 수 없습니다.</canvas></div></div>
+<div class="board-foot"><span id="dimensions" class="dim">1080 × 1080 px</span><span>문구를 끌어 위치 조정</span></div>
+</section>
+<aside class="inspector" aria-label="편집 설정">
+<section class="panel settings" id="background"><div class="control-heading"><h2><svg class="ic"><use href="#i-image"/></svg>배경 이미지</h2></div>
+<div class="scenes" role="group" aria-label="기본 배경 선택">
+<button type="button" class="scene" data-scene="lake" aria-pressed="true"><span class="thumb"><img src="assets/lake.webp" alt=""><i>✓</i></span><span>블루 웨이브</span></button>
+<button type="button" class="scene" data-scene="dune" aria-pressed="false"><span class="thumb"><img src="assets/dune.webp" alt=""><i>✓</i></span><span>오렌지 바이닐</span></button>
+<button type="button" class="scene" data-scene="forest" aria-pressed="false"><span class="thumb"><img src="assets/forest.webp" alt=""><i>✓</i></span><span>그린 테이프</span></button>
+</div>
+<label class="upload"><input type="file" id="imageFile" accept="image/png,image/jpeg,.png,.jpg,.jpeg"><svg class="ic"><use href="#i-upload"/></svg>내 이미지 불러오기<span>PNG · JPEG</span></label>
+</section>
+<section class="panel settings" id="typePanel"><div class="control-heading"><h2><svg class="ic"><use href="#i-type"/></svg>문구 편집</h2></div>
+<label for="caption" class="small-label">문구</label><textarea id="caption" rows="2" spellcheck="false" placeholder="포스터에 넣을 문구를 입력하세요">BLUE
+PHASE</textarea>
+<div class="fontline"><label class="small-label">글꼴<select id="font"><option value="sans">고딕</option><option value="serif">명조</option></select></label><label class="small-label">굵기<select id="weight"><option value="900">아주 굵게</option><option value="700">굵게</option></select></label></div>
+<div class="range-row"><label for="fontSize">글자 크기</label><output for="fontSize" id="sizeOut">150 px</output></div>
+<input id="fontSize" type="range" min="18" max="180" value="150" aria-label="글자 크기">
+<div class="color-line"><label for="color" class="small-label">글자 색상</label><div class="palette"><input id="color" type="color" value="#ffffff" aria-label="사용자 지정 글자 색상"><span id="hex">#FFFFFF</span><div id="swatches" role="group" aria-label="빠른 색상"></div></div></div>
+<details id="position"><summary><svg class="ic"><use href="#i-sliders"/></svg>위치와 배경 밝기</summary><div class="extra"><label class="small-label">문구 정렬<select id="align"><option value="left">왼쪽</option><option value="center">가운데</option><option value="right">오른쪽</option></select></label>
+<div class="range-row"><label for="x">가로 위치</label><output for="x" id="xOut"></output></div><input id="x" type="range" min="0" max="100">
+<div class="range-row"><label for="y">세로 위치</label><output for="y" id="yOut"></output></div><input id="y" type="range" min="0" max="100">
+<div class="range-row"><label for="shade">배경 어둡게</label><output for="shade" id="shadeOut"></output></div><input id="shade" type="range" min="0" max="70"></div></details>
+</section></aside></div>
+<p id="notice" class="notice" role="status" aria-live="polite">배경을 준비하고 있습니다.</p>
+</main>
+<dialog id="library" aria-labelledby="libTitle"><div class="dlg-head"><div><p class="eyebrow">LAYERPRESS</p><h2 id="libTitle">템플릿 보관함</h2></div><button id="closeLibrary" class="iconbtn" aria-label="보관함 닫기"><svg class="ic"><use href="#i-close"/></svg></button></div>
+<p class="lib-intro">배경과 문구 설정을 이 브라우저에 저장합니다.</p>
+<div class="new-template"><label for="tplName" class="small-label">템플릿 이름</label><div class="save-row"><input id="tplName" maxlength="80" placeholder="예: 파란 잔향 커버"><button id="saveNew" class="btn primary">새로 저장</button></div></div>
+<h3 class="small-label">저장된 템플릿</h3><div id="templateList" class="tpl-list"></div>
+<div class="manage"><button id="overwrite" class="btn secondary">선택 항목 수정</button><button id="removeTemplate" class="btn secondary">선택 항목 삭제</button></div>
+<div class="json-tools"><button class="quiet" id="exportJson">JSON 내보내기</button><label class="quiet filelabel"><input type="file" id="importJson" accept=".json,application/json">JSON 가져오기</label></div>
+<p id="libraryStatus" role="status" aria-live="polite"></p></dialog>
+</body></html>
